@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070a09">
+<title>VEXOR | Cybersecurity & Network Security</title>
+<meta name="description" content="Javad / VEXOR — cybersecurity, network security, technical learning and security research portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070a09;--panel:rgba(13,19,16,.78);--line:rgba(132,255,173,.14);--green:#83ffad;--green2:#37d879;--muted:#8c9b91;--white:#edf5ef;--red:#ff6b72}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:Manrope,system-ui,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 50% 18%,rgba(32,117,65,.16),transparent 38%),linear-gradient(180deg,#080d0a,#060807 60%,#080c09)}
+#scene{position:fixed;inset:0;width:100%;height:100%;z-index:-1;opacity:.82;pointer-events:none}
+.noise{position:fixed;inset:0;z-index:5;pointer-events:none;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
+a{color:inherit;text-decoration:none}.mono{font-family:"DM Mono",monospace}.wrap{width:min(1160px,calc(100% - 44px));margin:auto}
+nav{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:relative;z-index:10;background:rgba(7,10,9,.48);backdrop-filter:blur(14px)}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.2em}.brand-mark{width:31px;height:31px;border:1px solid var(--green);display:grid;place-items:center;color:var(--green);font-family:"DM Mono";font-size:15px;box-shadow:0 0 20px #4bff8a22}
+.navlinks{display:flex;gap:27px;color:#aab8ae;font:11px "DM Mono";letter-spacing:.08em}.navlinks a:hover{color:var(--green)}.navstatus{font:10px "DM Mono";color:var(--green);display:flex;align-items:center;gap:9px}.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green);display:inline-block;animation:pulse 1.8s infinite}
+@keyframes pulse{50%{opacity:.35;box-shadow:0 0 3px var(--green)}}
+.hero{min-height:690px;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;position:relative;padding:78px 0 90px}
+.eyebrow{font:11px "DM Mono";letter-spacing:.18em;color:var(--green);display:flex;align-items:center;gap:12px}.eyebrow:before{content:"";width:28px;height:1px;background:var(--green)}
+h1{font-size:clamp(64px,10vw,126px);line-height:.88;letter-spacing:-.085em;margin:27px 0 23px;font-weight:800}.hero h1 span{color:var(--green);text-shadow:0 0 45px #56ff9725}
+.hero-sub{font-size:clamp(15px,1.8vw,19px);color:#bdc9c0;line-height:1.8;max-width:550px}.hero-sub strong{color:#fff;font-weight:600}
+.hero-actions{display:flex;gap:13px;margin-top:34px;flex-wrap:wrap}.btn{padding:14px 19px;border:1px solid var(--green);font:11px "DM Mono";letter-spacing:.08em;transition:.2s;display:inline-flex;gap:12px;align-items:center}.btn.primary{background:var(--green);color:#061009;font-weight:500}.btn:hover{transform:translateY(-3px);box-shadow:0 10px 35px #63ff9a20}.btn.secondary{border-color:#53645a;color:#d9e5dc}
+.hero-art{height:460px;position:relative;display:grid;place-items:center}.orb{width:min(390px,80vw);aspect-ratio:1;border-radius:50%;position:relative;background:radial-gradient(circle at 36% 32%,#2b8954 0,#123a27 18%,#0a1c12 43%,#07100b 67%,transparent 70%);box-shadow:inset -25px -20px 60px #000,0 0 100px #3dff7b12;animation:float 8s ease-in-out infinite}.orb:before,.orb:after{content:"";position:absolute;inset:5%;border:1px solid #8affb34c;border-radius:50%;transform:rotateX(68deg) rotateZ(-24deg)}.orb:after{inset:-8%;transform:rotateY(68deg) rotateZ(25deg);border-color:#70ff9c2b}.orb-core{position:absolute;inset:28%;border-radius:50%;border:1px solid #a3ffc46b;box-shadow:0 0 45px #5aff8a32,inset 0 0 35px #5aff8a18}.orb-core:after{content:"V";position:absolute;inset:0;display:grid;place-items:center;color:#c4ffd5;font:700 78px Manrope;text-shadow:0 0 28px #5dff91}
+.orbit{position:absolute;width:115%;height:34%;border:1px solid #8bffb22c;border-radius:50%;transform:rotate(-27deg)}.orbit.two{transform:rotate(57deg);width:105%;height:48%;border-color:#8bffb218}.art-label{position:absolute;font:10px "DM Mono";color:#9cb4a4;letter-spacing:.1em}.art-label.one{top:8%;right:0}.art-label.two{bottom:12%;left:-2%}.art-label.three{bottom:2%;right:4%;color:var(--green)}
+@keyframes float{50%{transform:translateY(-13px) rotate(2deg)}}
+.hero-bottom{position:absolute;bottom:25px;left:0;right:0;display:flex;justify-content:space-between;color:#75877b;font:10px "DM Mono";letter-spacing:.08em}
+section{padding:100px 0;border-top:1px solid var(--line);position:relative}.section-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:37px;gap:25px}.kicker{font:10px "DM Mono";color:var(--green);letter-spacing:.16em}.section-title{font-size:clamp(31px,5vw,49px);letter-spacing:-.055em;margin:11px 0 0}.section-note{font:11px "DM Mono";color:#718078;max-width:270px;line-height:1.7}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}.panel{background:linear-gradient(145deg,rgba(18,27,21,.88),rgba(9,14,11,.78));border:1px solid var(--line);padding:27px;position:relative;overflow:hidden}.panel:before{content:"";position:absolute;width:180px;height:180px;right:-110px;top:-110px;border:1px solid #83ffad18;border-radius:50%;box-shadow:0 0 0 20px #83ffad08,0 0 0 40px #83ffad05}
+.panel h3{margin:0 0 15px;font-size:18px;letter-spacing:-.03em}.panel p{margin:0;color:#aab8ae;font-size:13px;line-height:1.9}.about-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.tag{border:1px solid #405849;padding:7px 10px;color:#b9cbbf;font:10px "DM Mono"}
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.skill{border:1px solid var(--line);padding:19px;background:#0b110dba;min-height:132px;transition:.22s}.skill:hover{border-color:#6aff9b80;transform:translateY(-3px);background:#101b13}.skill-icon{font:19px "DM Mono";color:var(--green);margin-bottom:14px}.skill h3{font-size:13px;margin:0 0 7px}.skill p{font-size:11px;line-height:1.65;color:#83958a;margin:0}
+.tools{display:flex;flex-wrap:wrap;gap:9px}.tool{padding:10px 13px;border:1px solid #263c2e;background:#0b120d;color:#c4d1c8;font:11px "DM Mono"}.tool:before{content:"/ ";color:var(--green)}
+.project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.project{min-height:220px;display:flex;flex-direction:column;justify-content:space-between}.project .num{font:11px "DM Mono";color:var(--green)}.project h3{font-size:19px;margin:28px 0 10px}.project p{font-size:12px;color:#91a096;line-height:1.8}.project .status{font:10px "DM Mono";color:#829187;margin-top:20px}
+.live-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.live-card{background:#080e0a;border:1px solid var(--line);padding:22px}.live-top{display:flex;justify-content:space-between;align-items:center;font:10px "DM Mono";color:#90a398;letter-spacing:.1em;margin-bottom:22px}.live-value{font:clamp(26px,4vw,39px) "DM Mono";color:var(--green);letter-spacing:-.06em}.live-caption{font:10px "DM Mono";color:#718278;margin-top:8px}.terminal{background:#050906;border:1px solid #25412f;padding:18px;font:11px/2 "DM Mono";color:#9bb5a2;min-height:205px}.terminal .green{color:var(--green)}.terminal .dim{color:#607568}.terminal-line{white-space:normal}
+.activity-list{display:grid;gap:11px}.activity{display:flex;gap:12px;align-items:flex-start;font:11px "DM Mono";color:#9bad9f}.activity i{width:6px;height:6px;border-radius:50%;background:var(--green);margin-top:4px;box-shadow:0 0 9px #83ffad}
+.timeline{border-left:1px solid #355240;margin:4px 0 0 8px;padding-left:24px;display:grid;gap:25px}.timeline-item{position:relative}.timeline-item:before{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:var(--green);left:-28px;top:5px;box-shadow:0 0 12px #83ffad}.timeline-item h3{font-size:14px;margin:0 0 7px}.timeline-item p{font-size:12px;color:#91a096;line-height:1.8;margin:0}.timeline-item .date{font:10px "DM Mono";color:var(--green);margin-bottom:7px}
+.contact{display:flex;align-items:center;justify-content:space-between;gap:30px}.contact h2{font-size:clamp(34px,5vw,57px);letter-spacing:-.06em;margin:12px 0}.contact p{color:#94a398;font-size:13px;line-height:1.8;max-width:510px}
+footer{padding:27px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;color:#65766b;font:10px "DM Mono";letter-spacing:.07em}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}.reveal.visible{opacity:1;transform:none}
+@media(max-width:800px){.navlinks{display:none}.hero{grid-template-columns:1fr;padding-top:75px;min-height:auto}.hero-art{height:360px;grid-row:1}.hero-copy{grid-row:2}.hero-bottom{position:static;margin-top:45px}.skills{grid-template-columns:repeat(2,1fr)}.project-grid{grid-template-columns:1fr 1fr}.section-head{align-items:start;flex-direction:column}.section-note{max-width:500px}}
+@media(max-width:560px){.wrap{width:min(100% - 30px,1160px)}nav{height:65px}.navstatus{font-size:9px}.hero{padding:45px 0 50px}.hero-art{height:285px}.orb{width:250px}.hero h1{font-size:68px}.hero-bottom{font-size:8px}.grid2,.live-grid{grid-template-columns:1fr}.skills{grid-template-columns:1fr 1fr}.skill{padding:14px;min-height:145px}.project-grid{grid-template-columns:1fr}.project{min-height:185px}section{padding:72px 0}.panel{padding:21px}.contact{align-items:flex-start;flex-direction:column}footer{flex-direction:column}}
+</style>
+
+<style>
+.nav-tools{display:flex;align-items:center;gap:12px}
+#languageToggle,.github-link{font:10px "DM Mono";letter-spacing:.08em;color:#d9e5dc;border:1px solid #53645a;background:transparent;padding:9px 11px;cursor:pointer;text-decoration:none}
+#languageToggle:hover,.github-link:hover{border-color:var(--green);color:var(--green)}
+body.rtl{font-family:Tahoma,Arial,sans-serif}
+body.rtl nav .wrap,body.rtl .nav-tools{direction:rtl}
+body.rtl .hero-copy,body.rtl .section-head,body.rtl .panel,body.rtl .skill,body.rtl .live-card,body.rtl .contact,body.rtl footer{text-align:right}
+body.rtl .hero-bottom,body.rtl .tools,body.rtl .activity{direction:rtl}
+body.rtl .timeline{border-left:0;border-right:1px solid #355240;margin:4px 8px 0 0;padding-left:0;padding-right:24px}
+body.rtl .timeline-item:before{left:auto;right:-28px}
+body.rtl .eyebrow{letter-spacing:0}
+body.rtl .eyebrow:before{display:none}
+body.rtl .art-label.one{right:auto;left:0}
+body.rtl .art-label.two{left:auto;right:-2%}
+body.rtl .art-label.three{right:auto;left:4%}
+body.rtl .tool:before{content:""}
+body.rtl .tool:after{content:" /";color:var(--green)}
+@media(max-width:800px){.nav-tools{gap:6px}.navstatus{font-size:9px}}
+@media(max-width:560px){.nav-tools{gap:5px}.navstatus{display:none}#languageToggle,.github-link{padding:8px;font-size:9px}}
+</style>
+
+
+<style>
+/* Modern navigation and action buttons */
+nav{
+  border-bottom:1px solid rgba(198,255,61,.10);
+  background:rgba(8,9,10,.68);
+  backdrop-filter:blur(22px) saturate(145%);
+  -webkit-backdrop-filter:blur(22px) saturate(145%);
+}
+.navlinks{
+  gap:5px;
+  padding:6px;
+  border:1px solid rgba(255,255,255,.075);
+  border-radius:999px;
+  background:rgba(255,255,255,.035);
+}
+.navlinks a{
+  display:inline-flex;
+  align-items:center;
+  min-height:34px;
+  padding:0 13px;
+  border-radius:999px;
+  transition:background .22s ease,color .22s ease,transform .22s ease;
+}
+.navlinks a:hover{
+  background:rgba(198,255,61,.10);
+  color:#C6FF3D;
+  transform:translateY(-1px);
+}
+#languageToggle{
+  border:1px solid rgba(198,255,61,.35);
+  border-radius:999px;
+  background:linear-gradient(135deg,rgba(198,255,61,.12),rgba(155,92,255,.10));
+  color:#eaf4d2;
+  padding:10px 15px;
+  transition:all .22s ease;
+}
+#languageToggle:hover{
+  border-color:#C6FF3D;
+  box-shadow:0 0 22px rgba(198,255,61,.13);
+  transform:translateY(-2px);
+}
+.hero-actions{gap:14px;align-items:center}
+.btn{
+  min-height:52px;
+  padding:0 21px;
+  border-radius:13px;
+  font-size:10px;
+  letter-spacing:.12em;
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+  transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease,background .25s ease;
+}
+.btn:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:linear-gradient(115deg,transparent 15%,rgba(255,255,255,.24) 48%,transparent 78%);
+  transform:translateX(-130%);
+  transition:transform .65s ease;
+}
+.btn:hover:before{transform:translateX(130%)}
+.btn.primary{
+  border:1px solid rgba(198,255,61,.95);
+  background:linear-gradient(120deg,#C6FF3D 0%,#a9e92e 100%);
+  color:#101408;
+  box-shadow:0 8px 28px rgba(198,255,61,.13),inset 0 1px 0 rgba(255,255,255,.4);
+}
+.btn.primary:hover{
+  transform:translateY(-3px);
+  box-shadow:0 14px 38px rgba(198,255,61,.22);
+}
+.btn.secondary{
+  border:1px solid rgba(155,92,255,.38);
+  border-radius:13px;
+  color:#e6dcff;
+  background:linear-gradient(135deg,rgba(155,92,255,.13),rgba(255,255,255,.035));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+}
+.btn.secondary:hover{
+  transform:translateY(-3px);
+  border-color:rgba(155,92,255,.85);
+  background:linear-gradient(135deg,rgba(155,92,255,.22),rgba(255,255,255,.05));
+  box-shadow:0 12px 32px rgba(155,92,255,.14);
+}
+.hero-cta{gap:28px}
+.hero-cta-secondary{gap:24px}
+.cta-arrow{
+  display:grid;
+  place-items:center;
+  width:25px;height:25px;
+  border-radius:8px;
+  background:rgba(8,9,10,.10);
+  font-size:14px;
+  transition:transform .22s ease,background .22s ease;
+}
+.hero-cta:hover .cta-arrow{transform:translate(2px,-2px)}
+.hero-cta-secondary:hover .cta-arrow{transform:translateY(3px)}
+body.rtl .hero-cta:hover .cta-arrow{transform:translate(-2px,-2px)}
+/* GitHub is now a bottom-of-page action, not a header shortcut. */
+#githubContact{
+  min-height:58px;
+  padding:0 25px;
+  border-radius:15px;
+  gap:15px;
+  white-space:nowrap;
+}
+@media(max-width:800px){
+  .navlinks{gap:2px;padding:4px}
+  .navlinks a{padding:0 9px;font-size:9px}
+}
+@media(max-width:560px){
+  .navlinks{display:none}
+  .nav-tools{gap:5px}
+  .hero-actions{gap:10px}
+  .btn{min-height:49px;padding:0 15px;font-size:9px}
+  .hero-cta,.hero-cta-secondary{gap:14px}
+  .github-cta{width:auto;justify-content:space-between}
+}
+@media(prefers-reduced-motion:reduce){
+  .btn,.btn:before,.navlinks a,#languageToggle,.cta-arrow{transition:none!important}
+}
+</style>
+
+
+<style>
+/* Three balanced hero actions */
+.hero-actions{display:flex;align-items:center;gap:11px;flex-wrap:wrap}
+.hero-actions .btn{min-height:51px;padding:0 17px;border-radius:12px;font-size:9px;letter-spacing:.09em}
+.hero-actions .hero-cta,.hero-actions .hero-cta-secondary,.hero-actions .github-cta{gap:13px}
+.github-cta{
+  border:1px solid rgba(198,255,61,.30);
+  color:#dce8e0;
+  background:linear-gradient(135deg,rgba(198,255,61,.075),rgba(155,92,255,.12));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.055);
+}
+.github-cta:hover{
+  color:#C6FF3D;
+  border-color:rgba(198,255,61,.8);
+  background:linear-gradient(135deg,rgba(198,255,61,.14),rgba(155,92,255,.17));
+  box-shadow:0 12px 30px rgba(155,92,255,.12);
+  transform:translateY(-3px);
+}
+.github-cta .cta-arrow{background:rgba(155,92,255,.18)}
+body.rtl .hero-actions{direction:rtl}
+@media(max-width:560px){
+ .hero-actions{display:grid;grid-template-columns:1fr;max-width:300px}
+ .hero-actions .btn{width:100%;justify-content:space-between}
+}
+</style>
+
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas><div class="noise"></div>
+<nav><div class="wrap" style="display:flex;align-items:center;justify-content:space-between;width:100%">
+<a class="brand" href="#home"><span class="brand-mark">V</span><span>VEXOR</span></a>
+<div class="navlinks"><a href="#about">ABOUT</a><a href="#expertise">EXPERTISE</a><a href="#projects">PROJECTS</a><a href="#activity">ACTIVITY</a><a href="#contact">CONTACT</a></div>
+<div class="nav-tools"><button id="languageToggle" type="button">فارسی</button><div class="navstatus"><span class="dot"></span> <span id="systemStatus">SYSTEM ONLINE</span></div></div></div></nav>
+<main>
+<div class="wrap">
+<header class="hero" id="home">
+<div class="hero-copy">
+<div class="eyebrow">INDEPENDENT CYBERSECURITY PORTFOLIO</div>
+<h1>VEX<span>OR</span></h1>
+<p class="hero-sub">I'm <strong>Javad</strong>. Exploring the systems behind the screen, understanding how networks behave, and learning how to make digital environments more secure.</p>
+<div class="hero-actions"><a class="btn primary hero-cta" href="#projects"><span data-i18n="heroCtaLabel">EXPLORE MY WORK</span><span class="cta-arrow">↗</span></a><a class="btn secondary hero-cta-secondary" href="#about"><span data-i18n="heroAboutLabel">ABOUT VEXOR</span><span class="cta-arrow">↓</span></a><a class="btn github-cta" href="https://github.com/vexor-dev7" target="_blank" rel="noopener noreferrer"><span data-github-label>GITHUB PROFILE</span><span class="cta-arrow">↗</span></a></div>
+</div>
+<div class="hero-art" aria-label="Abstract 3D digital network sphere"><div class="orb"><div class="orb-core"></div><div class="orbit"></div><div class="orbit two"></div></div><div class="art-label one">NETWORK // 3D VISUAL</div><div class="art-label two">PACKETS · NODES · SIGNALS</div><div class="art-label three">VXR_NODE_01</div></div>
+<div class="hero-bottom mono"><span>JAVAD / VEXOR</span><span>CYBERSECURITY • NETWORK SECURITY</span><span>SCROLL TO EXPLORE ↓</span></div>
+</header>
+
+<section id="about" class="reveal">
+<div class="section-head"><div><div class="kicker">01 / WHO I AM</div><h2 class="section-title">Curiosity is my attack surface.</h2></div><div class="section-note">A practical learner's mindset, focused on understanding systems rather than just using tools.</div></div>
+<div class="grid2">
+<div class="panel"><h3>About Javad</h3><p>I'm Javad, also known as VEXOR. I'm interested in cybersecurity, with a particular focus on network security, system behavior, and ethical hacking. I enjoy exploring how technologies connect, how vulnerabilities happen, and how defensive techniques can reduce risk.</p><div class="about-meta"><span class="tag">SELF-DRIVEN LEARNING</span><span class="tag">HANDS-ON PRACTICE</span><span class="tag">ETHICAL APPROACH</span></div></div>
+<div class="panel"><h3>What drives me</h3><p>My goal is to keep building a strong technical foundation through labs, research, experimentation, and documentation. I value understanding the fundamentals, testing ideas in controlled environments, and sharing clear notes about what I learn.</p><div class="about-meta"><span class="tag">LEARN</span><span class="tag">TEST</span><span class="tag">DOCUMENT</span><span class="tag">IMPROVE</span></div></div>
+</div>
+</section>
+
+<section id="expertise" class="reveal">
+<div class="section-head"><div><div class="kicker">02 / KNOWLEDGE AREAS</div><h2 class="section-title">Security toolkit.</h2></div><div class="section-note">Core topics and tools across networking, assessment, Linux, and web security. Practical depth grows with every lab.</div></div>
+<div class="skills">
+<div class="skill"><div class="skill-icon">⌘ 01</div><h3>Network Fundamentals</h3><p>TCP/IP, OSI model, subnetting, routing, switching, ports and protocols.</p></div>
+<div class="skill"><div class="skill-icon">⌁ 02</div><h3>Network Recon</h3><p>Host discovery, port scanning, service detection, enumeration and network mapping.</p></div>
+<div class="skill"><div class="skill-icon">◈ 03</div><h3>Traffic Analysis</h3><p>Packet inspection, protocol analysis, DNS, DHCP, HTTP/S and Wireshark workflows.</p></div>
+<div class="skill"><div class="skill-icon">⌬ 04</div><h3>Penetration Testing</h3><p>Methodology, attack-surface review, vulnerability validation and reporting in authorized labs.</p></div>
+<div class="skill"><div class="skill-icon">⛨ 05</div><h3>Web Security</h3><p>HTTP, authentication, sessions, common web vulnerabilities and OWASP concepts.</p></div>
+<div class="skill"><div class="skill-icon">▣ 06</div><h3>Linux & Systems</h3><p>Linux command line, permissions, processes, services, logs and system hardening.</p></div>
+<div class="skill"><div class="skill-icon">⟠ 07</div><h3>Network Defense</h3><p>Firewalls, ACLs, VPN concepts, IDS/IPS, segmentation and secure configurations.</p></div>
+<div class="skill"><div class="skill-icon">⌘ 08</div><h3>Security Tooling</h3><p>Nmap, Wireshark, Burp Suite, Metasploit, tcpdump and common CLI utilities.</p></div>
+<div class="skill"><div class="skill-icon">⌁ 09</div><h3>Scripting & Automation</h3><p>Python and Bash fundamentals for small utilities, parsing, and repetitive tasks.</p></div>
+</div>
+<div style="margin-top:25px"><div class="kicker" style="margin-bottom:14px">TOOLS & TECHNOLOGIES</div><div class="tools"><span class="tool">Nmap</span><span class="tool">Wireshark</span><span class="tool">Burp Suite</span><span class="tool">Metasploit</span><span class="tool">Kali Linux</span><span class="tool">Linux</span><span class="tool">Tcpdump</span><span class="tool">OWASP</span><span class="tool">Python</span><span class="tool">Bash</span><span class="tool">OpenVPN</span><span class="tool">iptables</span><span class="tool">Netcat</span><span class="tool">Nikto</span><span class="tool">Gobuster</span><span class="tool">Traceroute</span></div></div>
+</section>
+
+<section id="projects" class="reveal">
+<div class="section-head"><div><div class="kicker">03 / SELECTED WORK</div><h2 class="section-title">Labs, notes & builds.</h2></div><div class="section-note">A home for hands-on work. Replace these starter entries with your real repositories and writeups.</div></div>
+<div class="project-grid">
+<div class="panel project"><div><div class="num">PROJECT_001 / NETWORK</div><h3>Network Recon Lab</h3><p>A controlled lab for host discovery, port scanning, service enumeration, and documenting network exposure.</p></div><div class="status">STATUS: ADD YOUR REPO ↗</div></div>
+<div class="panel project"><div><div class="num">PROJECT_002 / ANALYSIS</div><h3>Packet Analysis Notes</h3><p>Practical notes on packet captures, protocol behavior, DNS queries, TCP handshakes, and traffic patterns.</p></div><div class="status">STATUS: ADD YOUR WRITEUP ↗</div></div>
+<div class="panel project"><div><div class="num">PROJECT_003 / AUTOMATION</div><h3>Security Scripts</h3><p>Small Python and Bash utilities built to automate repeatable tasks in authorized testing environments.</p></div><div class="status">STATUS: ADD YOUR REPO ↗</div></div>
+</div>
+</section>
+
+<section id="activity" class="reveal">
+<div class="section-head"><div><div class="kicker">04 / LIVE CONSOLE</div><h2 class="section-title">Signals & activity.</h2></div><div class="section-note">Live local interface data plus a clearly labelled demo feed. GitHub events can be connected when your username is added.</div></div>
+<div class="live-grid">
+<div class="live-card"><div class="live-top"><span>LOCAL CLOCK / TEHRAN TIME</span><span class="dot"></span></div><div class="live-value" id="clock">--:--:--</div><div class="live-caption" id="date">SYNCHRONIZING LOCAL TIME</div></div>
+<div class="live-card"><div class="live-top"><span>PORTFOLIO STATUS</span><span>VXR / WEB</span></div><div class="live-value">ONLINE</div><div class="live-caption">INTERFACE ACTIVE · 3D SCENE RUNNING</div></div>
+<div class="live-card"><div class="live-top"><span>TERMINAL / DEMO STREAM</span><span>SIMULATED</span></div><div class="terminal" id="terminal"><div class="terminal-line"><span class="green">vexor@portfolio</span>:~$ initialize_console</div><div class="terminal-line dim">[demo] Loading visual interface...</div><div class="terminal-line dim">[demo] No external targets are being scanned.</div><div class="terminal-line"><span class="green">vexor@portfolio</span>:~$ <span class="green">_</span></div></div></div>
+<div class="live-card"><div class="live-top"><span>ACTIVITY LOG / LOCAL UI</span><span>SESSION</span></div><div class="activity-list" id="activity-log"><div class="activity"><i></i><span>Portfolio interface initialized</span></div><div class="activity"><i></i><span>3D network visualization active</span></div><div class="activity"><i></i><span>Waiting for verified GitHub connection</span></div></div></div>
+</div>
+</section>
+
+<section id="journey" class="reveal">
+<div class="section-head"><div><div class="kicker">05 / LEARNING PATH</div><h2 class="section-title">Always under construction.</h2></div><div class="section-note">A simple record of the direction: fundamentals first, then deeper practice and research.</div></div>
+<div class="panel"><div class="timeline">
+<div class="timeline-item"><div class="date">FOUNDATION</div><h3>Understand the network</h3><p>Build confidence with addressing, protocols, routing, services, and how devices communicate.</p></div>
+<div class="timeline-item"><div class="date">PRACTICE</div><h3>Explore security tools in labs</h3><p>Use controlled environments to learn reconnaissance, traffic analysis, vulnerability assessment, and defensive controls.</p></div>
+<div class="timeline-item"><div class="date">DOCUMENTATION</div><h3>Turn experiments into knowledge</h3><p>Publish clear writeups, scripts, lab notes, and lessons learned while continuing to improve.</p></div>
+</div></div>
+</section>
+
+<section id="contact" class="reveal">
+<div class="contact"><div><div class="kicker">06 / GET IN TOUCH</div><h2>Let's talk security.</h2><p>For collaboration, learning, technical discussions, or sharing ideas around cybersecurity and network security.</p></div></div>
+</section>
+</div>
+</main>
+<footer class="wrap"><span>© <span id="year"></span> VEXOR</span><span>BUILT WITH CURIOSITY · USED ETHICALLY</span><a href="#home">BACK TO TOP ↑</a></footer>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const canvas=document.querySelector('#scene');
+try{
+ const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);
+ const scene=new THREE.Scene();const camera=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,.1,100);camera.position.z=15;
+ const group=new THREE.Group();scene.add(group);
+ const count=260, positions=[], colors=[];
+ for(let i=0;i<count;i++){const y=1-(i/(count-1))*2;const r=Math.sqrt(1-y*y);const theta=Math.PI*(3-Math.sqrt(5))*i;positions.push(Math.cos(theta)*r*5,y*5,Math.sin(theta)*r*5);colors.push(.35,.95,.55);}
+ const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
+ const pts=new THREE.Points(geo,new THREE.PointsMaterial({color:0x79ffad,size:.045,transparent:true,opacity:.8}));group.add(pts);
+ const linePositions=[];for(let i=0;i<count;i++){let nearest=[];for(let j=0;j<count;j++){if(i===j)continue;const dx=positions[i*3]-positions[j*3],dy=positions[i*3+1]-positions[j*3+1],dz=positions[i*3+2]-positions[j*3+2];const d=dx*dx+dy*dy+dz*dz;if(d<1.1)nearest.push([d,j]);}nearest.sort((a,b)=>a[0]-b[0]);for(const [,j] of nearest.slice(0,2)){if(j>i){linePositions.push(...positions.slice(i*3,i*3+3),...positions.slice(j*3,j*3+3));}}}
+ const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(linePositions,3));group.add(new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:0x3bdc78,transparent:true,opacity:.14})));
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(5.65,.006,4,180),new THREE.MeshBasicMaterial({color:0x70ff9e,transparent:true,opacity:.22}));ring.rotation.x=1.1;group.add(ring);
+ const starsGeo=new THREE.BufferGeometry(),starPos=[];for(let i=0;i<650;i++)starPos.push((Math.random()-.5)*38,(Math.random()-.5)*24,(Math.random()-.5)*22-4);starsGeo.setAttribute('position',new THREE.Float32BufferAttribute(starPos,3));scene.add(new THREE.Points(starsGeo,new THREE.PointsMaterial({color:0x8affb2,size:.018,transparent:true,opacity:.42})));
+ let mx=0,my=0;addEventListener('pointermove',e=>{mx=(e.clientX/innerWidth-.5)*.5;my=(e.clientY/innerHeight-.5)*.3;});
+ function animate(t){requestAnimationFrame(animate);group.rotation.y=t*.00007+mx*.22;group.rotation.x=Math.sin(t*.00015)*.08+my*.2;pts.rotation.y=-t*.00004;renderer.render(scene,camera);}requestAnimationFrame(animate);
+ addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));});
+}catch(e){console.warn('3D scene unavailable; CSS background remains active.',e);}
+const clock=document.getElementById('clock'),date=document.getElementById('date');
+function tick(){const d=new Date();clock.textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Tehran',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(d);const fa=document.documentElement.lang==='fa';date.textContent=new Intl.DateTimeFormat(fa?'fa-IR':'en-GB',{timeZone:'Asia/Tehran',weekday:'long',day:'2-digit',month:'long',year:'numeric'}).format(d)+(fa?' · ساعت تهران':' · TEHRAN TIME');}
+tick();setInterval(tick,1000);document.getElementById('year').textContent=new Date().getFullYear();
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+const events={en:['Interface heartbeat received','Navigation module ready','Visual network layer rendered','Tehran clock synchronized','GitHub profile linked'],fa:['ضربان رابط کاربری دریافت شد','بخش پیمایش آماده است','لایه بصری شبکه نمایش داده شد','ساعت تهران همگام شد','پیوند پروفایل گیت‌هاب فعال است']};let idx=0;
+setInterval(()=>{const log=document.getElementById('activity-log');const item=document.createElement('div');item.className='activity';const lang=document.documentElement.lang==='fa'?'fa':'en';item.innerHTML='<i></i><span>'+events[lang][idx++%events[lang].length]+'</span>';log.prepend(item);while(log.children.length>4)log.lastElementChild.remove();},6500);
+</script>
+
+<script>
+const faText = [
+["INDEPENDENT CYBERSECURITY PORTFOLIO","وب‌سایت شخصی در حوزه امنیت سایبری"],
+["SYSTEM ONLINE","سامانه فعال است"],["ABOUT","درباره من"],["EXPERTISE","مهارت‌ها"],["PROJECTS","پروژه‌ها"],["ACTIVITY","فعالیت‌ها"],["CONTACT","ارتباط"],
+["I'm ","من "],[". Exploring the systems behind the screen, understanding how networks behave, and learning how to make digital environments more secure."," هستم. سازوکار سیستم‌های پشت صفحه را بررسی می‌کنم، رفتار شبکه‌ها را می‌آموزم و تلاش می‌کنم محیط‌های دیجیتال امن‌تری بسازم."],
+["EXPLORE MY WORK ","مشاهده فعالیت‌ها "],["ABOUT VEXOR ","درباره VEXOR "],
+["NETWORK // 3D VISUAL","شبکه // نمای سه‌بعدی"],["PACKETS · NODES · SIGNALS","بسته‌ها · گره‌ها · سیگنال‌ها"],
+["CYBERSECURITY • NETWORK SECURITY","امنیت سایبری • امنیت شبکه"],["SCROLL TO EXPLORE ↓","برای مشاهده ادامه صفحه پیمایش کنید ↓"],
+["01 / WHO I AM","۰۱ / درباره من"],["Curiosity is my attack surface.","کنجکاوی، نقطه شروع یادگیری من است."],
+["A practical learner's mindset, focused on understanding systems rather than just using tools.","نگاهی عمل‌گرا به یادگیری، با تمرکز بر شناخت سازوکار سیستم‌ها و نه صرفاً استفاده از ابزارها."],
+["About Javad","درباره VEXOR"],
+["I'm Javad, also known as VEXOR. I'm interested in cybersecurity, with a particular focus on network security, system behavior, and ethical hacking. I enjoy exploring how technologies connect, how vulnerabilities happen, and how defensive techniques can reduce risk.","من با نام VEXOR شناخته می‌شوم و به امنیت سایبری، به‌ویژه امنیت شبکه، رفتار سیستم‌ها و هک اخلاقی علاقه‌مندم. دوست دارم نحوه اتصال فناوری‌ها، چگونگی شکل‌گیری آسیب‌پذیری‌ها و روش‌های دفاعی برای کاهش ریسک را بررسی کنم."],
+["SELF-DRIVEN LEARNING","یادگیری مستقل"],["HANDS-ON PRACTICE","تمرین عملی"],["ETHICAL APPROACH","رویکرد اخلاقی"],
+["What drives me","انگیزه و هدف من"],
+["My goal is to keep building a strong technical foundation through labs, research, experimentation, and documentation. I value understanding the fundamentals, testing ideas in controlled environments, and sharing clear notes about what I learn.","هدفم ساختن پایه‌ای فنی و محکم از راه آزمایشگاه‌های آموزشی، پژوهش، آزمودن ایده‌ها و مستندسازی است. شناخت مفاهیم پایه، آزمایش در محیط‌های کنترل‌شده و ثبت روشن آموخته‌ها برایم اهمیت دارد."],
+["02 / KNOWLEDGE AREAS","۰۲ / حوزه‌های دانشی"],["Security toolkit.","ابزارها و زمینه‌های امنیت"],
+["Core topics and tools across networking, assessment, Linux, and web security. Practical depth grows with every lab.","مفاهیم و ابزارهای پایه در شبکه، ارزیابی امنیت، لینوکس و امنیت وب. دانش عملی با هر تمرین عمیق‌تر می‌شود."],
+["Network Fundamentals","مبانی شبکه"],["TCP/IP, OSI model, subnetting, routing, switching, ports and protocols.","TCP/IP، مدل OSI، تقسیم‌بندی شبکه، مسیریابی، سوئیچینگ، پورت‌ها و پروتکل‌ها."],
+["Network Recon","شناسایی شبکه"],["Host discovery, port scanning, service detection, enumeration and network mapping.","شناسایی میزبان‌ها، اسکن پورت، تشخیص سرویس‌ها، جمع‌آوری اطلاعات و ترسیم نقشه شبکه."],
+["Traffic Analysis","تحلیل ترافیک"],["Packet inspection, protocol analysis, DNS, DHCP, HTTP/S and Wireshark workflows.","بررسی بسته‌ها، تحلیل پروتکل‌ها، DNS، DHCP، HTTP/S و کار با Wireshark."],
+["Penetration Testing","آزمون نفوذ"],["Methodology, attack-surface review, vulnerability validation and reporting in authorized labs.","روش‌شناسی، بررسی سطح حمله، اعتبارسنجی آسیب‌پذیری‌ها و گزارش‌نویسی در آزمایشگاه‌های مجاز."],
+["Web Security","امنیت وب"],["HTTP, authentication, sessions, common web vulnerabilities and OWASP concepts.","HTTP، احراز هویت، نشست‌ها، آسیب‌پذیری‌های رایج وب و مفاهیم OWASP."],
+["Linux & Systems","لینوکس و سیستم‌ها"],["Linux command line, permissions, processes, services, logs and system hardening.","خط فرمان لینوکس، مجوزها، پردازه‌ها، سرویس‌ها، گزارش‌ها و امن‌سازی سیستم."],
+["Network Defense","دفاع از شبکه"],["Firewalls, ACLs, VPN concepts, IDS/IPS, segmentation and secure configurations.","فایروال، ACL، مفاهیم VPN، سامانه‌های IDS/IPS، بخش‌بندی شبکه و پیکربندی امن."],
+["Security Tooling","ابزارهای امنیتی"],["Nmap, Wireshark, Burp Suite, Metasploit, tcpdump and common CLI utilities.","Nmap، Wireshark، Burp Suite، Metasploit، tcpdump و ابزارهای رایج خط فرمان."],
+["Scripting & Automation","اسکریپت‌نویسی و خودکارسازی"],["Python and Bash fundamentals for small utilities, parsing, and repetitive tasks.","مبانی Python و Bash برای ساخت ابزارهای کوچک، پردازش داده و خودکارسازی کارهای تکراری."],
+["TOOLS & TECHNOLOGIES","ابزارها و فناوری‌ها"],
+["03 / SELECTED WORK","۰۳ / نمونه فعالیت‌ها"],["Labs, notes & builds.","آزمایشگاه‌ها، یادداشت‌ها و پروژه‌ها"],
+["A home for hands-on work. Replace these starter entries with your real repositories and writeups.","این بخش برای نمایش فعالیت‌های عملی است. پروژه‌ها و مستندات واقعی پس از آماده‌شدن در این قسمت قرار می‌گیرند."],
+["Network Recon Lab","آزمایشگاه شناسایی شبکه"],["A controlled lab for host discovery, port scanning, service enumeration, and documenting network exposure.","محیطی کنترل‌شده برای شناسایی میزبان‌ها، اسکن پورت‌ها، شناسایی سرویس‌ها و مستندسازی وضعیت شبکه."],
+["Packet Analysis Notes","یادداشت‌های تحلیل بسته‌ها"],["Practical notes on packet captures, protocol behavior, DNS queries, TCP handshakes, and traffic patterns.","یادداشت‌های عملی درباره ثبت ترافیک، رفتار پروتکل‌ها، درخواست‌های DNS، ارتباط TCP و الگوهای ترافیکی."],
+["Security Scripts","اسکریپت‌های امنیتی"],["Small Python and Bash utilities built to automate repeatable tasks in authorized testing environments.","ابزارهای کوچک Python و Bash برای خودکارسازی کارهای تکراری در محیط‌های آزمون مجاز."],
+["STATUS: ADD YOUR REPO ↗","وضعیت: به‌زودی"],["STATUS: ADD YOUR WRITEUP ↗","وضعیت: به‌زودی"],
+["04 / LIVE CONSOLE","۰۴ / کنسول زنده"],["Signals & activity.","سیگنال‌ها و فعالیت‌ها"],
+["Live local interface data plus a clearly labelled demo feed. GitHub events can be connected when your username is added.","اطلاعات زنده رابط کاربری به همراه رویدادهای نمایشیِ مشخص‌شده. پیوند پروفایل GitHub در بالای صفحه قرار دارد."],
+["LOCAL CLOCK / TEHRAN TIME","ساعت محلی / تهران"],["SYNCHRONIZING LOCAL TIME","در حال همگام‌سازی ساعت محلی"],["PORTFOLIO STATUS","وضعیت وب‌سایت"],
+["INTERFACE ACTIVE · 3D SCENE RUNNING","رابط فعال است · نمای سه‌بعدی در حال اجراست"],["TERMINAL / DEMO STREAM","ترمینال / جریان نمایشی"],["ACTIVITY LOG / LOCAL UI","گزارش فعالیت / رابط محلی"],
+["Portfolio interface initialized","رابط وب‌سایت راه‌اندازی شد"],["3D network visualization active","نمایش سه‌بعدی شبکه فعال شد"],["Waiting for verified GitHub connection","پیوند پروفایل GitHub فعال شد"],
+["05 / LEARNING PATH","۰۵ / مسیر یادگیری"],["Always under construction.","یادگیری همیشه ادامه دارد."],
+["A simple record of the direction: fundamentals first, then deeper practice and research.","نمایی کوتاه از مسیر یادگیری: ابتدا مفاهیم پایه و سپس تمرین و پژوهش عمیق‌تر."],
+["Understand the network","شناخت شبکه"],["Build confidence with addressing, protocols, routing, services, and how devices communicate.","تقویت دانش آدرس‌دهی، پروتکل‌ها، مسیریابی، سرویس‌ها و شیوه ارتباط دستگاه‌ها."],
+["Explore security tools in labs","تمرین ابزارهای امنیتی در آزمایشگاه"],["Use controlled environments to learn reconnaissance, traffic analysis, vulnerability assessment, and defensive controls.","استفاده از محیط‌های کنترل‌شده برای یادگیری شناسایی، تحلیل ترافیک، ارزیابی آسیب‌پذیری و روش‌های دفاعی."],
+["Turn experiments into knowledge","تبدیل تجربه به دانش"],["Publish clear writeups, scripts, lab notes, and lessons learned while continuing to improve.","انتشار مستندات روشن، اسکریپت‌ها، یادداشت‌های آزمایشگاهی و آموخته‌ها در کنار ادامه مسیر یادگیری."],
+["06 / GET IN TOUCH","۰۶ / راه‌های ارتباطی"],["Let's talk security.","درباره امنیت گفت‌وگو کنیم."],
+["For collaboration, learning, technical discussions, or sharing ideas around cybersecurity and network security.","برای همکاری، یادگیری، گفت‌وگوهای فنی یا تبادل ایده در زمینه امنیت سایبری و امنیت شبکه."],
+["VISIT GITHUB ↗","مشاهده پروفایل گیت‌هاب ↗"],["EXPLORE MY WORK","مشاهده فعالیت‌ها"],["ABOUT VEXOR","درباره VEXOR"],["BUILT WITH CURIOSITY · USED ETHICALLY","ساخته‌شده با کنجکاوی · با رویکرد اخلاقی"],["BACK TO TOP ↑","بازگشت به بالای صفحه ↑"],["FOUNDATION","مبانی"],["PRACTICE","تمرین"],["DOCUMENTATION","مستندسازی"],["LEARN","یادگیری"],["TEST","آزمایش"],["DOCUMENT","ثبت و مستندسازی"],["IMPROVE","بهبود"],["[demo] Loading visual interface...","[نمایشی] رابط بصری در حال بارگذاری است..."],["[demo] No external targets are being scanned.","[نمایشی] هیچ هدف خارجی‌ای اسکن نمی‌شود."]
+];
+const originalText = new Map();
+function walkTextNodes(root, callback){
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+ let node;while(node=walker.nextNode())callback(node);
+}
+walkTextNodes(document.body,n=>originalText.set(n,n.nodeValue));
+function switchLanguage(lang){
+ const persian=lang==="fa";
+ document.documentElement.lang=lang;
+ document.documentElement.dir=persian?"rtl":"ltr";
+ document.body.classList.toggle("rtl",persian);
+ originalText.forEach((original,node)=>{
+   let value=original;
+   if(persian) faText.forEach(([en,fa])=>{value=value.split(en).join(fa);});
+   node.nodeValue=value;
+ });
+ document.getElementById("languageToggle").textContent=persian?"EN":"فارسی";
+ document.getElementById("systemStatus").textContent=persian?"سامانه فعال است":"SYSTEM ONLINE";
+ document.querySelector("[data-github-label]").textContent=persian?"پروفایل گیت‌هاب":"GITHUB PROFILE";
+ localStorage.setItem("vexor-language",lang);
+}
+document.getElementById("languageToggle").addEventListener("click",()=>{
+ switchLanguage(document.documentElement.lang==="fa"?"en":"fa");
+});
+switchLanguage(localStorage.getItem("vexor-language")==="fa"?"fa":"en");
+</script>
+
+</body></html>
